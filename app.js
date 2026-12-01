@@ -114,17 +114,38 @@ async function savePosition(position) {
     heading: c.heading == null ? null : c.heading,
     timestamp: now
   };
-  try {
-    await update(ref(db, `trackers/${TRACKER_ID}`), { current: payload });
-    await set(push(ref(db, `trackers/${TRACKER_ID}/history`)), payload);
-    lastSentAt = now;
-    $("updated").textContent = new Date(now).toLocaleTimeString("id-ID");
-    setBadge("CLOUD ONLINE", true);
-    showMessage("trackingMessage", "Lokasi berhasil dikirim ke Firebase.");
-  } catch (e) {
-    setBadge("UPLOAD ERROR", false);
-    showMessage("trackingMessage", "Gagal mengirim lokasi: " + e.message);
-  }
+try {
+  await update(
+    ref(db, `trackers/${TRACKER_ID}/current`),
+    payload
+  );
+} catch (e) {
+  setBadge("UPLOAD ERROR", false);
+  showMessage(
+    "trackingMessage",
+    "GAGAL MENULIS CURRENT: " + e.code + " - " + e.message
+  );
+  return;
+}
+
+try {
+  await set(
+    push(ref(db, `trackers/${TRACKER_ID}/history`)),
+    payload
+  );
+} catch (e) {
+  setBadge("UPLOAD ERROR", false);
+  showMessage(
+    "trackingMessage",
+    "GAGAL MENULIS HISTORY: " + e.code + " - " + e.message
+  );
+  return;
+}
+
+lastSentAt = now;
+$("updated").textContent = new Date(now).toLocaleTimeString("id-ID");
+setBadge("CLOUD ONLINE", true);
+showMessage("trackingMessage", "Lokasi berhasil dikirim ke Firebase.");
 }
 
 function startTracking() {
