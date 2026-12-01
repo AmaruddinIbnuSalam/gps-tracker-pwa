@@ -1,7 +1,9 @@
 {
   "trackers": {
     "CHRONOS01": {
-      "ownerUid": "JvXwsEd9uBbWqLMDQA8R9EO0Eck1"
+      "ownerUid": "UID_FIREBASE_KAMU",
+      "current": {},
+      "history": {}
     }
   }
 }

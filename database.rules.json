@@ -1,16 +1,18 @@
-
 {
   "rules": {
     "trackers": {
-      "CHRONOS01": {
-        ".read": "auth != null && data.child('ownerUid').val() === auth.uid",
-        ".write": "auth != null && data.child('ownerUid').val() === auth.uid",
+      "CHRONOS_01": {
+        ".read": "auth != null && root.child('trackers').child('CHRONOS01').child('ownerUid').val() === auth.uid",
+        ".write": "auth != null && root.child('trackers').child('CHRONOS01').child('ownerUid').val() === auth.uid",
+
         "ownerUid": {
           ".validate": "newData.isString() && newData.val() === auth.uid"
         },
+
         "current": {
           ".validate": "newData.hasChildren(['latitude', 'longitude', 'speed', 'accuracy', 'timestamp'])"
         },
+
         "history": {
           ".indexOn": ["timestamp"],
           "$record": {
