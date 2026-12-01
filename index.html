@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GPS Tracker">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>GPS Tracker</title>
+</head>
+<body>
+  <header><div><b>GPS TRACKER</b><small>Chronos · iPhone → Firebase</small></div><span id="cloudBadge" class="badge">OFFLINE</span></header>
+  <main>
+    <section id="loginPanel" class="panel">
+      <h1>Masuk</h1>
+      <p>Gunakan akun Email/Password yang sudah dibuat di Firebase Authentication.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" placeholder="email@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password Firebase"></label>
+      <button id="loginBtn">Masuk</button>
+      <p id="loginMessage" class="message"></p>
+    </section>
+    <section id="appPanel" hidden>
+      <section class="panel status-grid">
+        <div><small>STATUS GPS</small><strong id="gpsStatus">Belum aktif</strong></div>
+        <div><small>KECEPATAN</small><strong id="speed">-- km/j</strong></div>
+        <div><small>AKURASI</small><strong id="accuracy">-- m</strong></div>
+        <div><small>UPDATE TERAKHIR</small><strong id="updated">--</strong></div>
+      </section>
+      <section class="panel">
+        <div class="actions">
+          <button id="startBtn">Mulai tracking</button>
+          <button id="stopBtn" class="secondary" disabled>Berhenti</button>
+          <button id="logoutBtn" class="outline">Keluar</button>
+        </div>
+        <p id="trackingMessage" class="message">Tracking hanya berjalan saat halaman aktif.</p>
+        <div class="coords"><span>Latitude <b id="lat">--</b></span><span>Longitude <b id="lng">--</b></span></div>
+      </section>
+      <section class="panel">
+        <div class="map-title"><h2>Lokasi motor</h2><button id="centerBtn" class="outline small">Pusatkan</button></div>
+        <div id="map"></div>
+      </section>
+      <section class="panel">
+        <div class="map-title"><h2>Riwayat terakhir</h2><span class="muted">Maks. 500 titik di peta</span></div>
+        <div id="historyList" class="history">Belum ada data.</div>
+      </section>
+    </section>
+    <footer>GPS Tracker · Data pribadi hanya untuk akun pemilik yang diizinkan oleh Firebase Rules.</footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
